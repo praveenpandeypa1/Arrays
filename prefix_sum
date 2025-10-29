@@ -1,0 +1,39 @@
+In this problem we are finding the longest subarray that sum to give its value to the target and this is the method for that:
+
+here prefix sum is the one of the method here take one loop and one unoredred map storing the sum and and index traversed:
+ cal the whole sum and if sum = trgaet returm max len as i+1
+
+ if prefix sum not found in map then find it and get its len and compare the len with max len
+
+ if it is not in map then store the sum with respected its index means mp[sum]=i;
+
+ class Solution{
+public:
+    int longestSubarray(vector<int> &nums, int k){
+        unordered_map<int,int>mp;
+        int n=nums.size();
+        int sum=0;
+        int max_len=0;
+        for(int i=0;i<n;i++)
+        {
+          sum+=nums[i];
+          if(sum==k)
+          {
+            max_len=i+1;
+          }
+
+          if(mp.find(sum-k)!=mp.end())
+          {
+            int len=i-mp[sum-k];
+            max_len=max(max_len,len);
+          }
+          if(mp.find(sum-k)==mp.end())
+          {
+            mp[sum]=i;
+          }
+        }
+        return max_len;
+    }
+};
+
+this is the code of what i want in the solution:
